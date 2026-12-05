@@ -17,6 +17,10 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
+      - name: PowerNukkitX 3.0.6 JAR'ini indir ve kur
+        run: |
+          curl -fL -o pnx.jar https://github.com/PowerNukkitX/PowerNukkitX/releases/download/3.0.6/powernukkitx.jar
+          mvn -B install:install-file -Dfile=pnx.jar -DgroupId=com.github.PowerNukkitX -DartifactId=PowerNukkitX -Dversion=3.0.6 -Dpackaging=jar
       - name: Build all plugins
         run: mvn -B package --file pom.xml
       - name: Upload AdminPaneliPNX JAR
