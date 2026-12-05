@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: ActronPNX.zip'i ac
+        run: unzip -o ActronPNX.zip
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: maven
       - name: Build all plugins
         run: mvn -B package --file pom.xml
       - name: Upload AdminPaneliPNX JAR
