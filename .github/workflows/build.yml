@@ -11,9 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: ActronPNX.zip'i ac
-        run: unzip -o ActronPNX.zip
-
       - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
@@ -27,9 +24,15 @@ jobs:
           mvn -B install:install-file -Dfile=pnx.jar -DgroupId=com.github.PowerNukkitX -DartifactId=PowerNukkitX -Dversion=3.0.8 -Dpackaging=jar -DgeneratePom=true
           ls -la ~/.m2/repository/com/github/PowerNukkitX/PowerNukkitX/3.0.8/
 
-      - name: PNX API tani (sinif yollari)
+      - name: PNX API imzalari (javap)
         run: |
-          unzip -l pnx.jar | grep -E "/(Skin|EntityHuman|AnimatePacket|Server|Entity)\.class" || true
+          J=pnx.jar
+          echo "== Skin =="; javap -cp $J org.powernukkitx.entity.data.human.Skin || true
+          echo "== EntityHuman =="; javap -cp $J org.powernukkitx.entity.EntityHuman | head -60 || true
+          echo "== Entity (createEntity/getDefaultNBT) =="; javap -cp $J org.powernukkitx.entity.Entity | grep -E "createEntity|getDefaultNBT|setNameTag|spawnToAll" || true
+          echo "== Server (broadcastPacket) =="; javap -cp $J org.powernukkitx.Server | grep -E "broadcastPacket|dispatchCommand" || true
+          echo "== AnimatePacket =="; javap -cp $J org.cloudburstmc.protocol.bedrock.packet.AnimatePacket || true
+          echo "== AnimatePacket.Action =="; javap -cp $J 'org.cloudburstmc.protocol.bedrock.packet.AnimatePacket$Action' || true
 
       - name: Build all plugins
         run: mvn -B package --file pom.xml
