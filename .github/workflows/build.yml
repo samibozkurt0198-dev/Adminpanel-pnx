@@ -30,12 +30,8 @@ jobs:
       - name: PNX API imzalari (javap)
         run: |
           J=pnx.jar
-          echo "== Skin =="; javap -cp $J org.powernukkitx.entity.data.human.Skin || true
-          echo "== EntityHuman =="; javap -cp $J org.powernukkitx.entity.EntityHuman | head -60 || true
-          echo "== Entity (createEntity/getDefaultNBT) =="; javap -cp $J org.powernukkitx.entity.Entity | grep -E "createEntity|getDefaultNBT|setNameTag|spawnToAll" || true
-          echo "== Server (broadcastPacket) =="; javap -cp $J org.powernukkitx.Server | grep -E "broadcastPacket|dispatchCommand" || true
-          echo "== AnimatePacket =="; javap -cp $J org.cloudburstmc.protocol.bedrock.packet.AnimatePacket || true
-          echo "== AnimatePacket.Action =="; javap -cp $J 'org.cloudburstmc.protocol.bedrock.packet.AnimatePacket$Action' || true
+          echo "== Cloudburst skin =="; javap -cp $J org.cloudburstmc.protocol.bedrock.data.skin.Skin || true
+          echo "== Cloudburst skin siniflari =="; unzip -l $J | grep -E "bedrock/data/skin/" | awk '{print $4}' || true
 
       - name: Build all plugins
         run: mvn -B package --file pom.xml
