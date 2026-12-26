@@ -27,12 +27,6 @@ jobs:
           mvn -B install:install-file -Dfile=pnx.jar -DgroupId=com.github.PowerNukkitX -DartifactId=PowerNukkitX -Dversion=3.0.8 -Dpackaging=jar -DgeneratePom=true
           ls -la ~/.m2/repository/com/github/PowerNukkitX/PowerNukkitX/3.0.8/
 
-      - name: PNX API imzalari (javap)
-        run: |
-          J=pnx.jar
-          echo "== ImageData =="; javap -cp $J org.cloudburstmc.protocol.bedrock.data.skin.ImageData || true
-          echo "== Skin.Builder =="; javap -cp $J 'org.cloudburstmc.protocol.bedrock.data.skin.Skin$Builder' || true
-
       - name: Build all plugins
         run: mvn -B package --file pom.xml
 
@@ -53,3 +47,9 @@ jobs:
         with:
           name: ActronStatus-jar
           path: ActronStatus/target/ActronStatus-*.jar
+
+      - name: Upload ActronNpc JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ActronNpc-jar
+          path: ActronNpc/target/ActronNpc-*.jar
