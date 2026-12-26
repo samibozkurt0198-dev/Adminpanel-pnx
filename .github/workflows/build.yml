@@ -30,8 +30,8 @@ jobs:
       - name: PNX API imzalari (javap)
         run: |
           J=pnx.jar
-          echo "== Cloudburst skin =="; javap -cp $J org.cloudburstmc.protocol.bedrock.data.skin.Skin || true
-          echo "== Cloudburst skin siniflari =="; unzip -l $J | grep -E "bedrock/data/skin/" | awk '{print $4}' || true
+          echo "== ImageData =="; javap -cp $J org.cloudburstmc.protocol.bedrock.data.skin.ImageData || true
+          echo "== Skin.Builder =="; javap -cp $J 'org.cloudburstmc.protocol.bedrock.data.skin.Skin$Builder' || true
 
       - name: Build all plugins
         run: mvn -B package --file pom.xml
