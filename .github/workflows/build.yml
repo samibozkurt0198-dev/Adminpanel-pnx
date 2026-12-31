@@ -1,4 +1,4 @@
-name: Build ActronPNX JARs
+name: Build Atherices JARs
 
 on:
   push:
@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: ActronPNX.zip'i ac
-        run: unzip -o ActronPNX.zip
+      - name: Atherices.zip'i ac
+        run: unzip -o Atherices.zip
 
       - name: Set up JDK 25
         uses: actions/setup-java@v5
@@ -25,31 +25,18 @@ jobs:
           curl -fL -o pnx.jar https://github.com/PowerNukkitX/PowerNukkitX/releases/download/3.0.8/powernukkitx.jar
           ls -la pnx.jar
           mvn -B install:install-file -Dfile=pnx.jar -DgroupId=com.github.PowerNukkitX -DartifactId=PowerNukkitX -Dversion=3.0.8 -Dpackaging=jar -DgeneratePom=true
-          ls -la ~/.m2/repository/com/github/PowerNukkitX/PowerNukkitX/3.0.8/
 
       - name: Build all plugins
         run: mvn -B package --file pom.xml
 
-      - name: Upload AdminPaneliPNX JAR
+      - name: Upload AthericesEkonomi JAR
         uses: actions/upload-artifact@v4
         with:
-          name: AdminPaneliPNX-jar
-          path: AdminPaneliPNX/target/AdminPaneliPNX-*.jar
+          name: AthericesEkonomi-jar
+          path: AthericesEkonomi/target/AthericesEkonomi-*.jar
 
-      - name: Upload SohbetPNX JAR
+      - name: Upload AthericesOyun JAR
         uses: actions/upload-artifact@v4
         with:
-          name: SohbetPNX-jar
-          path: SohbetPNX/target/SohbetPNX-*.jar
-
-      - name: Upload ActronStatus JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ActronStatus-jar
-          path: ActronStatus/target/ActronStatus-*.jar
-
-      - name: Upload ActronNpc JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ActronNpc-jar
-          path: ActronNpc/target/ActronNpc-*.jar
+          name: AthericesOyun-jar
+          path: AthericesOyun/target/AthericesOyun-*.jar
